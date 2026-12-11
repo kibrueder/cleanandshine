@@ -1209,30 +1209,44 @@ a.proof-tile:hover {
   font-size: 0.92rem;
 }
 
-.map-placeholder {
-  margin-top: 0.85rem;
-  min-height: 140px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background:
-    linear-gradient(135deg, rgba(26, 107, 255, 0.08), rgba(6, 24, 51, 0.08)),
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 8px,
-      rgba(6, 24, 51, 0.03) 8px,
-      rgba(6, 24, 51, 0.03) 16px
-    );
-  color: var(--navy);
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.contact-map {
+  margin-top: 2.5rem;
 }
 
-a.map-placeholder:hover {
-  transform: translateY(-2px);
+.contact-map-title {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.map-embed {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gray-light);
   box-shadow: var(--shadow-soft);
+  background: var(--off-white);
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+
+.map-embed-link {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+}
+
+.map-embed-link a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .map-embed iframe {
+    height: 400px;
+  }
 }
 
 .contact-list {
