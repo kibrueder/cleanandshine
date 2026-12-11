@@ -833,6 +833,7 @@ a.proof-tile:hover {
   background: var(--white);
   border: 1px solid var(--gray-light);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
 }
 
 .review-tile .stars {
@@ -1419,12 +1420,13 @@ a.map-placeholder:hover {
   .why-grid-2,
   .location-grid,
   .location-grid-2,
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
 
   .trust-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
   }
 
   .trust-item {
