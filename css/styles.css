@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +38,7 @@ body {
   background: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -437,6 +439,7 @@ address {
   gap: 2rem;
   align-items: end;
   padding-block: 5rem 4.5rem;
+  min-width: 0;
 }
 
 .hero-copy {
@@ -1429,14 +1432,18 @@ a.proof-tile:hover {
 }
 
 @media (max-width: 1100px) {
-  .hero-content,
   .why-grid,
   .why-grid-2,
   .location-grid,
   .location-grid-2,
-
   .trust-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr minmax(0, 14rem);
+    align-items: end;
+    gap: 1.25rem;
   }
 
   .reviews-grid {
@@ -1534,6 +1541,18 @@ a.proof-tile:hover {
   .header-phone {
     display: flex;
     align-items: flex-start;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    width: 100%;
+    max-width: 22rem;
+    justify-self: start;
   }
 
   .section-head {
