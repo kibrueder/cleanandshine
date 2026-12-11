@@ -1112,6 +1112,12 @@ a.proof-tile:hover {
   gap: 2rem;
 }
 
+.location-grid > *,
+.location-intro,
+.location-details {
+  min-width: 0;
+}
+
 .breadcrumbs {
   font-size: 0.85rem;
   color: var(--gray);
@@ -1435,7 +1441,6 @@ a.proof-tile:hover {
   .why-grid,
   .why-grid-2,
   .location-grid,
-  .location-grid-2,
   .trust-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1553,6 +1558,26 @@ a.proof-tile:hover {
     width: 100%;
     max-width: 22rem;
     justify-self: start;
+  }
+
+  .location-grid,
+  .location-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .location-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .location-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-points a {
+    overflow-wrap: anywhere;
   }
 
   .section-head {
