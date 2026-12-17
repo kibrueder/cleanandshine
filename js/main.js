@@ -204,6 +204,67 @@
     window.addEventListener("resize", sync);
   });
 
+  document.querySelectorAll("[data-reviews-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector(".reviews-carousel-track");
+    const slides = carousel.querySelectorAll(".reviews-slide");
+    const dotsHost = carousel.querySelector(".reviews-carousel-dots");
+    if (!track || slides.length < 2 || !dotsHost) return;
+
+    let index = 0;
+    let timer = null;
+    const intervalMs = 7000;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const goTo = (nextIndex) => {
+      index = (nextIndex + slides.length) % slides.length;
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      dotsHost.querySelectorAll(".reviews-carousel-dot").forEach((dot, i) => {
+        const active = i === index;
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+        dot.tabIndex = active ? 0 : -1;
+      });
+    };
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "reviews-carousel-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Bewertung ${i + 1} von ${slides.length}`);
+      dot.addEventListener("click", () => {
+        goTo(i);
+        restartAutoplay();
+      });
+      dotsHost.appendChild(dot);
+    });
+
+    const stopAutoplay = () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+    };
+
+    const startAutoplay = () => {
+      if (reducedMotion) return;
+      stopAutoplay();
+      timer = setInterval(() => goTo(index + 1), intervalMs);
+    };
+
+    const restartAutoplay = () => {
+      stopAutoplay();
+      startAutoplay();
+    };
+
+    carousel.addEventListener("pointerenter", stopAutoplay);
+    carousel.addEventListener("pointerleave", startAutoplay);
+    carousel.addEventListener("focusin", stopAutoplay);
+    carousel.addEventListener("focusout", (e) => {
+      if (!carousel.contains(e.relatedTarget)) startAutoplay();
+    });
+
+    goTo(0);
+    startAutoplay();
+  });
+
   /* Minimal section / card reveals */
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -232,9 +293,8 @@
 
     markReveal(document.querySelector(".why-copy"), "reveal-left");
 
-    document.querySelectorAll(".review-tile").forEach((el, i) => {
-      markReveal(el, "reveal-scale", (i % 2) * 90);
-    });
+    const reviewsCarousel = document.querySelector("[data-reviews-carousel]");
+    if (reviewsCarousel) markReveal(reviewsCarousel, "reveal-scale", 80);
 
     markReveal(document.querySelector(".cta-inner"));
     document.querySelectorAll(".cta-perks li").forEach((el, i) => {

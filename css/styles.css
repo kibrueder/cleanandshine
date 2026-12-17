@@ -824,10 +824,53 @@ a.proof-tile:hover {
   background: var(--off-white);
 }
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+.reviews-carousel {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.reviews-carousel-viewport {
+  overflow: hidden;
+}
+
+.reviews-carousel-track {
+  display: flex;
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+.reviews-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.reviews-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.reviews-carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray-light);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.reviews-carousel-dot[aria-selected="true"] {
+  background: var(--blue);
+  transform: scale(1.15);
+}
+
+.reviews-carousel-dot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .review-tile {
@@ -1451,10 +1494,6 @@ a.proof-tile:hover {
     gap: 1.25rem;
   }
 
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-
   .trust-item {
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -1625,6 +1664,9 @@ a.proof-tile:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reviews-carousel-track {
+    transition: none !important;
+  }
   .hero-media img,
   .hero-copy,
   .review-card,
